@@ -1,18 +1,16 @@
-# Testing Process
+# Install:
 
-## Install:
-
-### Requirements:
+## Requirements:
 - npm >= 6.14
 - node >= 14
 
-### Step 1: register an account at https://fairsharing.netlify.app/#/accounts/signup
+## Step 1: register an account at https://fairsharing.netlify.app/#/accounts/signup
 You can also do it using the library, but you will need to extract the token from the link you receive by email.
 ### Step 2: edit your account to add a new organisation.
 Without this step you will not be able to interact with the client (error 401 or 403).
 Go to https://fairsharing.netlify.app/#/profiles/edit and add an organisation to your profile from the bottom left table (or create a new one from the right table).
 
-### Step 3: installing from source:
+## Step 3: installing from source:
 At the moment, the easiest way is to clone the repo at https://github.com/FAIRsharing/FAIRSharing-API-Client and 
 install npm dependencies (the npm package will be published after the first test phase). You can then run:
 ```
@@ -28,9 +26,9 @@ Create a new project, copy the .tgz file inside it and add it to the package.jso
 }
 ```
 
-### Step 4: setup the client
+## Step 4: setup the client
 
-#### In node / webpack:
+### In node / webpack:
 ```js
 // import the library and create the client.
 const fairsharingClient = require("fairsharing-api-client")
@@ -53,7 +51,7 @@ client.login("user", "password").then(async () => {
 })
 ```
 
-#### In the browser:
+### In the browser:
 ```html
 <!-- Import the transpiled code -->
 <script type="application/javascript" src="./node_modules/fairsharing-api-client/dist/fairsharing.min.js">
@@ -86,7 +84,7 @@ client.login("user", "password").then(async () => {
 </script>
 ```
 
-### Step 5: check the documentation: https://fairsharingapidoc.netlify.app/
+## Step 5: check the documentation: https://fairsharingapidoc.netlify.app/
 For the list of methods you can use.
 
 # Report:
