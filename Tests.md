@@ -13,8 +13,8 @@ Without this step you will not be able to interact with the client (error 401 or
 Go to https://fairsharing.netlify.app/#/profiles/edit and add an organisation to your profile from the left table at the bottom of the page (or create a new one from the right table).
 
 ### Step 3: installing from source:
-The easy way is to clone the repo at https://github.com/FAIRsharing/FAIRSharing-API-Client and 
-install npm dependencies. You can then run:
+At the moment, the easy way is to clone the repo at https://github.com/FAIRsharing/FAIRSharing-API-Client and 
+install npm dependencies (the npm package will be published after the first test phase). You can then run:
 ```
 npm pack
 ```
