@@ -10,10 +10,10 @@
 You can also do it using the library, but you will need to extract the token from the link you receive by email.
 ### Step 2: edit your account to add a new organisation.
 Without this step you will not be able to interact with the client (error 401 or 403).
-Go to https://fairsharing.netlify.app/#/profiles/edit and add organisations from the left table at the bottom of the page (or create a new one from the right table).
+Go to https://fairsharing.netlify.app/#/profiles/edit and add an organisation to your profile from the left table at the bottom of the page (or create a new one from the right table).
 
 ### Step 3: installing from source:
-The easy way is to git clone the repo at https://github.com/FAIRsharing/FAIRSharing-API-Client and 
+The easy way is to clone the repo at https://github.com/FAIRsharing/FAIRSharing-API-Client and 
 install npm dependencies. You can then run:
 ```
 npm pack
