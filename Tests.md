@@ -6,7 +6,7 @@
 - npm >= 6.14
 - node >= 14
 
-### Step 1: register an account at https://fairsharing.netlify.app/#/
+### Step 1: register an account at https://fairsharing.netlify.app/#/accounts/signup
 You can also do it using the library, but you will need to extract the token from the link you receive by email.
 ### Step 2: edit your account to add a new organisation.
 Without this step you will not be able to interact with the client (error 401 or 403).
