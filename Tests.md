@@ -53,7 +53,7 @@ client.login("user", "password").then(async () => {
 })
 ```
 
-#### In native JS:
+#### In the browser:
 ```html
 <!-- Import the transpiled code -->
 <script type="application/javascript" src="./node_modules/fairsharing-api-client/dist/fairsharing.min.js">
