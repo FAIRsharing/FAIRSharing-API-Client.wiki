@@ -89,4 +89,4 @@ client.login("user", "password").then(async () => {
 For the list of methods you can use.
 
 # Report:
-Create a new issue and select the "Test Report" template.
+Create a new issue and select the "Test Report" <a href="https://github.com/FAIRsharing/FAIRSharing-API-Client/issues/new?assignees=&labels=test+report&template=test-report.md&title=%7BUsername%7D+-+Test+report+%231">template</a>.
