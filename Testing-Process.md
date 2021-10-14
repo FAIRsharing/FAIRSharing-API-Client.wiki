@@ -51,14 +51,14 @@ let client = fairsharingClient("https://dev-api.fairsharing.org")
 ```
 
 ## Step 3: register an account at https://fairsharing.netlify.app/#/accounts/signup
-You will receive an email containing a link formated as such:
+You will receive an email containing a link. Clicking that link will redirect on our beta version where your account doesn't exist and that should display an error message. Copy the value of validation_token from the URL and go put it in this new URL:
 ```
-https://beta.fairsharing.org/users/confirmation.confirmation_token=MyTokenValue
+https://fairsharing.netlify.app/#/users/confirmation?confirmation_token=MY_TOKEN_GOES_HERE
 ```
-Do not click that URL as it points to another version of the database where your account doesn't exist. To validate your account, copy the value of the confirmation_token and go back to your html or javascript file:
+Alternatively, you can programmtically validate the token. Copy the value of the confirmation_token and go back to your html or javascript file:
 ```js
 let client = fairsharingClient("https://dev-api.fairsharing.org")
-client.confirmAccount("MyTokenValue").then((res) => { console.log(res) });
+client.confirmAccount("MyTokenValue").then((res) => { console.log(res) }); // confirm your account
 // If your token is expired, you can send a new one:
 client.resendConfirmation({email: "myEmail@example.com"}).then((res) => { console.log(res) });
 ```
