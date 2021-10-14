@@ -4,14 +4,7 @@
 - npm >= 6.14
 - node >= 14
 
-## Step 1: register an account at https://fairsharing.netlify.app/#/accounts/signup
-You can also do it using the library, but you will need to extract the token from the link you receive by email.
-
-## Step 2: edit your account to add a new organisation.
-Without this step you will not be able to interact with the client (error 401 or 403).
-Go to https://fairsharing.netlify.app/#/profiles/edit and add an organisation to your profile from the bottom left table (or create a new one from the right table).
-
-## Step 3: installing from source:
+## Step 1: installing from source:
 At the moment, the easiest way is to clone the repo at https://github.com/FAIRsharing/FAIRSharing-API-Client and 
 install npm dependencies (the npm package will be published after the first test phase). You can then run:
 ```
@@ -26,30 +19,15 @@ Create a new project, copy the .tgz file inside it and add it to the package.jso
   }
 }
 ```
+Finally, you can run `npm install` in your project.
 
-## Step 4: setup the client
+## Step 2: setup the client
 
 ### In node / webpack:
 ```js
 // import the library and create the client.
 const fairsharingClient = require("fairsharing-api-client")
 let client = fairsharingClient("https://dev-api.fairsharing.org")
-
-// When in the browser, you can enable a cache that relies on the localStorage. The input is in hours, default to 24.
-// You will get a warning if trying to enable the cache in node.
-client.enableCache(1)
-
-// Login with a promise. Also works with async if needed.
-client.login("user", "password").then(async () => {
-    // You can now execute all query asynchronously
-    let records = await client.searchRecords({q: "GenBank", page: 1, perPage: 5});
-    console.log(records)
-    await client.logout(); // Logout after you are done
-}).catch((e)=> {
-    console.log("ERROR:", e)
-}).finally(() => {
-    client.clearCache(); // clear the cache when you are done.
-})
 ```
 
 ### In the browser:
@@ -62,30 +40,51 @@ client.login("user", "password").then(async () => {
 </script>
 -->
 
-<!-- Now, client is a function available through window.client() -->
+<!-- Now, client is a function available as a var -->
 <script type="module">
     let client = fairsharingClient("https://dev-api.fairsharing.org")
-    // When in the browser you can enable a cache that relies on the localStorage
-    // The input is a timer in hours, default to 24 if none is given
-    client.enableCache(1)
-
-    client.login("user", "password").then(async () => {
-        // First request hits the servers
-        let country = await client.getCountry(1);
-        console.log(country)
-        // Second request hits the cache
-        country = await client.getCountry(1);
-        console.log(country)
-        // Logout and clear the cache when you are done
-        await client.logout();
-        client.clearCache();
-    }).catch((e)=> {
-        console.log("ERROR:", e)
-    })
 </script>
 ```
 
-## Step 5: check the documentation: https://fairsharingapidoc.netlify.app/
+## Step 3: register an account at https://fairsharing.netlify.app/#/accounts/signup
+You will receive an email containing a link formated as such:
+```
+https://beta.fairsharing.org/users/confirmation.confirmation_token=MyTokenValue
+```
+Do not click that URL as it points to another version of the database where your account doesn't exist. To validate your account, copy the value of the confirmation_token and go back to your html or javascript file:
+```js
+let client = fairsharingClient("https://dev-api.fairsharing.org")
+client.confirmAccount("MyTokenValue").then((res) => { console.log(res) });
+// If your token is expired, you can send a new one:
+client.resendConfirmation({email: "myEmail@example.com"}).then((res) => { console.log(res) });
+```
+
+## Step 4: edit your account to add a new organisation.
+Without this step you will not be able to interact with the client (error 401 or 403). <br>
+Go to https://fairsharing.netlify.app/, login and click your name to access your profile page. On your profile page, at the top right click the menu button then "Edit Profile". At the bottom of the page, you can add an existing organisation from the left table.
+
+
+## Step 5: login in with the client
+### In node / webpack:
+```js
+// When in the browser, you can enable a cache that relies on the localStorage. The input is in hours, default to 24. You will get a warning if trying to enable the cache in node.
+client.enableCache(1)
+
+// Login with a promise. Also works with async if needed.
+client.login("user", "password").then(async () => {   
+   let country = await client.getCountry(1);  // First request hits the servers
+   console.log(country)
+   country = await client.getCountry(1);  // Second request hits the cache
+   console.log(country)
+   await client.logout();  // Logout to revoke your token
+}).catch((e)=> {
+   console.log("ERROR:", e)
+}).finally(() => {
+   client.clearCache();  // Clear the cache when you are done.
+});
+```
+
+## Step 6: check the documentation: https://fairsharingapidoc.netlify.app/
 For the list of methods you can use.
 
 # Report:
