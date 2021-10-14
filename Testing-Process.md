@@ -11,7 +11,11 @@ install npm dependencies (the npm package will be published after the first test
 npm pack
 ```
 This generates a .tgz file.
-Create a new project, copy the .tgz file inside it and add it to the package.json dependencies:
+Create a new project, move the .tgz file there.
+```shell
+mv fairsharing-api-client-0.0.1-alpha.0.tgz ~/path/to/my/project/fairsharing-api-client-0.0.1-alpha.0.tgz
+```
+Now, in your `package.json` file, you can add the dependency. Note how the library version actually points the archive filepath instead of the actual version number.
 ```json
 {
   "dependencies": {
@@ -32,7 +36,7 @@ let client = fairsharingClient("https://dev-api.fairsharing.org")
 
 ### In the browser:
 ```html
-<!-- Import the transpiled code -->
+<!-- Import the code -->
 <script type="application/javascript" src="./node_modules/fairsharing-api-client/dist/fairsharing.min.js">
 </script>
 <!-- Alternatively, you can use it directly from the CDN 
